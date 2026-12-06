@@ -3,7 +3,7 @@
   "short_name": "帐语",
   "description": "说一句就记一笔。看一眼就知道钱花在哪。",
   "start_url": ".",
-  "scope": "/",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F6F5F1",
@@ -36,14 +36,14 @@
   "shortcuts": [
     {
       "name": "记一笔",
-      "url": "/?go=records&compose=1"
+      "url": "./?go=records&compose=1"
     },
     {
       "name": "看这个月",
-      "url": "/?go=overview"
+      "url": "./?go=overview"
     }
   ],
-  "id": "/",
+  "id": "./",
   "display_override": [
     "standalone",
     "minimal-ui",

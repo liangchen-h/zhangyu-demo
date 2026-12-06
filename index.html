@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- v=4：换过图标，带版本号才能顶掉浏览器里那份 favicon 缓存 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=5" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=5" />
+    
+
+    <!--
+      App 化要的三行：
+        viewport-fit=cover      让页面铺到刘海/圆角屏底下，再用 safe-area 补边距
+        maximum-scale=1         双击不再放大（记账点得快，误双击很烦）
+        theme-color             安卓浏览器地址栏 / 状态栏跟着品牌色走
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#1B5E4A" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- 加到主屏后当独立 App 跑，不显示浏览器那一圈 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="帐语" />
+    <meta name="application-name" content="帐语" />
+    <meta name="description" content="说一句就记一笔。看一眼就知道钱花在哪。" />
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=5" />
+
+    <title>帐语 · 说一句，记一笔</title>
+
+    <!--
+      启动页。写在这里而不是 React 里，是因为白屏发生在 JS 下载之前 ——
+      放 React 里就来不及了，用户先看到的还是白屏。
+      main.jsx 渲染完会给 #splash 加 .out，再删掉这个节点。
+    -->
+    <style>#splash{z-index:9999;background:#fbfcfe;place-content:center;justify-items:center;gap:16px;transition:opacity .42s cubic-bezier(.2,.6,.2,1),visibility .42s;display:grid;position:fixed;inset:0}#splash.out{opacity:0;visibility:hidden;pointer-events:none}.sp-mark{border-radius:17px;width:64px;height:64px;animation:.56s cubic-bezier(.16,.9,.26,1) both spPop;overflow:hidden;box-shadow:0 12px 32px #2e9fdd3d,0 0 0 1px #2e9fdd1a}.sp-mark svg{width:100%;height:100%;display:block}.sp-name{letter-spacing:.18em;color:#16161a;text-indent:.18em;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;font-size:17px;font-weight:560;animation:.52s cubic-bezier(.16,.9,.26,1) 80ms both spUp}.sp-line{letter-spacing:.1em;color:#a1a1a8;text-indent:.1em;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;font-size:12px;animation:.52s cubic-bezier(.16,.9,.26,1) .16s both spUp}.sp-bar{background:#2e9fdd1f;border-radius:99px;width:96px;height:2px;animation:.5s cubic-bezier(.16,.9,.26,1) .22s both spUp;overflow:hidden}.sp-bar i{background:linear-gradient(90deg,#6cc4f0,#1b83bb);border-radius:99px;width:40%;height:100%;animation:1.1s cubic-bezier(.55,.1,.4,.9) infinite spRun;display:block}@keyframes spPop{0%{opacity:0;transform:scale(.86)translateY(6px)}to{opacity:1;transform:none}}@keyframes spUp{0%{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes spRun{0%{transform:translate(-110%)}to{transform:translate(310%)}}@media (prefers-reduced-motion:reduce){.sp-mark,.sp-name,.sp-line,.sp-bar{animation:none!important}.sp-bar i{width:100%;animation:none!important}}</style>
+    <script type="module" crossorigin src="./assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style.css">
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <div class="sp-mark">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4f9fd" />
+              <stop offset="1" stop-color="#e1eff9" />
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" fill="url(#spg)" />
+          <circle cx="400" cy="111" r="91" fill="#6cc4f0" />
+          <circle cx="56" cy="401" r="25" fill="#6cc4f0" />
+          <circle cx="442" cy="375" r="17" fill="#ffd166" />
+          <g transform="rotate(-7 246 266)">
+            <rect x="129" y="163" width="229" height="242" rx="26" fill="#14648d" />
+            <rect x="156" y="187" width="176" height="182" rx="10" fill="#ffffff" />
+            <rect x="175" y="216" width="92" height="9" rx="4.5" fill="#8ec9e8" />
+            <rect x="175" y="241" width="134" height="9" rx="4.5" fill="#8ec9e8" />
+            <rect x="175" y="266" width="71" height="9" rx="4.5" fill="#8ec9e8" />
+            <rect x="175" y="292" width="81" height="24" rx="10" fill="#ffd166" />
+            <rect x="175" y="333" width="95" height="9" rx="4.5" fill="#bee0f2" />
+          </g>
+          <path d="M395 114 L400.5 136.5 L423 142 L400.5 147.5 L395 170 L389.5 147.5 L367 142 L389.5 136.5 Z" fill="#14648d" />
+        </svg>
+      </div>
+      <div class="sp-name">帐语</div>
+      <div class="sp-line">说一句，记一笔</div>
+      <div class="sp-bar"><i></i></div>
+    </div>
+
+    <div id="root"></div>
+    <!--
+      构建戳：侧栏底部会显示 "v" + 这四位数字。
+      优先用地址里的 ?v=xxxx 末四位（open_web.py 每次打开都会换一个），
+      这样侧栏那个 v 号和你地址栏看到的是同一个数 —— 一眼就知道自己看的是新页面还是旧页面。
+      没有 ?v= 就退回当前时间。
+    -->
+    <script>
+      (function () {
+        var v = new URLSearchParams(location.search).get("v");
+        window.__BUILD__ = (v || Date.now().toString()).slice(-4);
+
+        // 主题要在第一次绘制之前定下来，否则深色用户会先看到一帧白屏。
+        // 这里直接读 localStorage，不走 React（React 还没挂载）。
+        try {
+          var pref = JSON.parse(localStorage.getItem("settings.v1") || "{}");
+          if (pref.theme === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {
+          /* 读不到就用浅色 */
+        }
+      })();
+    </script>
+  </body>
+</html>
